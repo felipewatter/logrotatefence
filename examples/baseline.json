@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_uid": 0,
+  "run_gid": 0,
+  "metadata": [
+    {
+      "path": "/",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/etc",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/etc/logrotate.d",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/var",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/var/log",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/var/log/app",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/var/log/archive",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/usr",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/usr/local",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/usr/local/sbin",
+      "kind": "dir",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/etc/logrotate.d/app",
+      "kind": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "nlink": 1,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "/var/log/app/service.log",
+      "kind": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0640",
+      "nlink": 1,
+      "sha256": null
+    },
+    {
+      "path": "/usr/local/sbin/reopen-logs",
+      "kind": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0750",
+      "nlink": 1,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "service",
+      "config": "/etc/logrotate.d/app",
+      "log": "/var/log/app/service.log",
+      "olddir": "/var/log/archive",
+      "su": null,
+      "create": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0640"
+      },
+      "copytruncate": false,
+      "rotate": 14,
+      "period_hours": 24,
+      "size_trigger": false,
+      "hooks": [
+        {
+          "phase": "postrotate",
+          "script_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "dependencies": [
+            "/usr/local/sbin/reopen-logs"
+          ]
+        }
+      ]
+    }
+  ]
+}

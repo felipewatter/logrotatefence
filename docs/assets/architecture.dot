@@ -1,0 +1,12 @@
+digraph G {
+ graph [bgcolor="#101b2a",pad="0.3",rankdir=TB,fontname="DejaVu Sans",label="LOGROTATEFENCE | OFFLINE TRUST ANALYSIS",labelloc=t,fontcolor="#e2e8f0",fontsize=20];
+ node [shape=box,style="rounded,filled",color="#52708d",fillcolor="#20344b",fontcolor="#f1f5f9",fontname="DejaVu Sans",fontsize=12,margin="0.17,0.12"];
+ edge [color="#84aaca",arrowsize=.8];
+ a [label="Candidate snapshot\nEffective jobs + metadata"]; b [label="Protected policy\nApproved digests + trust IDs"]; c [label="Baseline snapshot\nOptional trusted reference"];
+ d [label="Strict JSON boundary\nBounds + type validation + SHA-256",fillcolor="#285269"];
+ e [label="Filesystem trust chain\nOwnership / modes / links"]; f [label="Execution context\nInvoker / su / hook dependencies"]; g [label="Retention & configuration\nNominal horizon / drift"];
+ h [label="Deterministic findings\nTEXT · JSON · SARIF",fillcolor="#285269"];
+ i [label="PASS | exit 0",fillcolor="#285b55"]; j [label="BLOCK | exit 1",fillcolor="#783f48"]; k [label="ERROR | exit 2",fillcolor="#783f48"];
+ {rank=same;a;b;c} {rank=same;e;f;g;k} {rank=same;i;j}
+ a->d;b->d;c->d;d->e;d->f;d->g;d->k [style=dashed];e->h;f->h;g->h;h->i;h->j;
+}

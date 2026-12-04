@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "trusted_uids": [
+    0
+  ],
+  "trusted_gids": [
+    0
+  ],
+  "approved_scripts": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "approved_files": {
+    "/etc/logrotate.d/app": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "/usr/local/sbin/reopen-logs": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "protected_prefixes": [
+    "/var/log"
+  ],
+  "min_rotations": 7,
+  "min_nominal_hours": 168,
+  "allow_copytruncate": false,
+  "allow_infinite_rotation": false
+}

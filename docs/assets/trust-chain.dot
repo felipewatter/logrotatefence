@@ -1,0 +1,11 @@
+digraph G {
+ graph [bgcolor="#101b2a",pad="0.3",rankdir=TB,fontname="DejaVu Sans",label="PRIVILEGE BOUNDARY | HOOKS VS ROTATION",labelloc=t,fontcolor="#e2e8f0",fontsize=20];
+ node [shape=box,style="rounded,filled",color="#52708d",fillcolor="#20344b",fontcolor="#f1f5f9",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12"];
+ edge [color="#84aaca",fontcolor="#e2e8f0",fontname="DejaVu Sans",fontsize=10];
+ a [label="Invocation identity\nrun_uid / run_gid",fillcolor="#285269"];
+ b [label="Rotation identity\nsu if declared"]; c [label="Hook identity\ninvoker, regardless of su"];
+ d [label="Log + archive path\nInspect every ancestor"]; e [label="Hook digest + dependencies\nInspect every ancestor"];
+ f [label="Policy checks\nOwners, modes, types, hard links, hashes",fillcolor="#285269"];
+ g [label="Review / block on findings",fillcolor="#783f48"];
+ {rank=same;b;c} {rank=same;d;e} a->b;a->c;b->d;c->e;d->f;e->f;f->g;
+}
