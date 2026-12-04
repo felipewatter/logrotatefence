@@ -27,7 +27,7 @@ jobs:
       - run: python scripts/build.py
       - run: python scripts/smoke.py
       - if: github.event_name == 'push' && github.event.before == '448a170247cac582cd5876a95ba8adcb96c4f464' && matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: initial-release-assets
           path: dist/*
